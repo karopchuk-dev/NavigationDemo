@@ -10,6 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import com.masters.navigationdemo.ui.theme.NavigationDemoTheme
+import com.masters.navigationdemo.ProfileScreen
 
 @Composable
 fun Welcome(
@@ -33,7 +34,11 @@ fun Welcome(
 
             Spacer(modifier = Modifier.height(30.dp))
 
-            Button(onClick = {}) {
+            Button(
+                onClick = {
+                    onNavigation(ProfileScreen)
+                }
+            ) {
                 Text("Set up your Profile")
             }
         }

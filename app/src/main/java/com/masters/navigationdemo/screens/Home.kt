@@ -11,6 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavKey
+import com.masters.navigationdemo.WelcomeScreen
 
 @Composable
 fun Home(
@@ -41,7 +42,11 @@ fun Home(
             Spacer(modifier = Modifier.height(30.dp))
 
             Button(
-                onClick = {},
+                onClick = {
+                    onNavigation(
+                        WelcomeScreen(userName.trim())
+                    )
+                },
                 enabled = userName.isNotBlank()
             ) {
                 Text("Register")
