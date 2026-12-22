@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.masters.navigationdemo.ui.theme.NavigationDemoTheme
+import com.masters.navigationdemo.screens.Home
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +33,10 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    Box(modifier = modifier.fillMaxSize()) {}
+    Home(
+        onNavigation = {},
+        modifier = modifier
+    )
 }
 
 @Preview(showBackground = true)
