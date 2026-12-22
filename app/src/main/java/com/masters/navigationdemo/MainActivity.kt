@@ -43,6 +43,12 @@ fun MainScreen(modifier: Modifier = Modifier) {
         backStack.add(key)
     }
 
+    val onClearBackStack: () -> Unit = {
+        while (backStack.size > 1) {
+            backStack.removeLastOrNull()
+        }
+    }
+
     NavDisplay(
         modifier = modifier,
         backStack = backStack,
@@ -66,7 +72,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
 
             entry<ProfileScreen> {
                 Profile(
-                    onClearBackStack = {}
+                    onClearBackStack = onClearBackStack
                 )
             }
         }

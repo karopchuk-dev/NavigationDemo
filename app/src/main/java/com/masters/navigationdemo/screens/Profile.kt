@@ -28,7 +28,11 @@ fun Profile(onClearBackStack: () -> Unit) {
 
             Spacer(modifier = Modifier.height(30.dp))
 
-            Button(onClick = {}) {
+            Button(
+                onClick = {
+                    onClearBackStack()
+                }
+            ) {
                 Text("Go Home")
             }
         }
