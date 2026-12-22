@@ -11,6 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.masters.navigationdemo.ui.theme.NavigationDemoTheme
 import com.masters.navigationdemo.screens.Home
+import androidx.navigation3.runtime.*
+import androidx.navigation3.ui.NavDisplay
+import com.masters.navigationdemo.screens.*
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,9 +36,40 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
-    Home(
-        onNavigation = {},
-        modifier = modifier
+
+    val backStack = rememberNavBackStack(HomeScreen)
+
+    val onNavigation: (NavKey) -> Unit = { key ->
+        backStack.add(key)
+    }
+
+    NavDisplay(
+        modifier = modifier,
+        backStack = backStack,
+        onBack = {
+            if (backStack.size > 1) {
+                backStack.removeLastOrNull()
+            }
+        },
+        entryProvider = entryProvider {
+
+            entry<HomeScreen> {
+                Home(onNavigation = onNavigation)
+            }
+
+            entry<WelcomeScreen> { key ->
+                Welcome(
+                    onNavigation = onNavigation,
+                    name = key.name
+                )
+            }
+
+            entry<ProfileScreen> {
+                Profile(
+                    onClearBackStack = {}
+                )
+            }
+        }
     )
 }
 
